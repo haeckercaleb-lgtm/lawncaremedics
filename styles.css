@@ -2015,3 +2015,52 @@ button, input, select, textarea, optgroup { font: inherit; color: inherit; }
   .promise, .about-services { padding: 60px 0; }
   .about-cta-wrap { padding-bottom: 60px; }
 }
+
+/* ===== Job photos ===== */
+.work-photos {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 40px;
+}
+.work-photos.two { grid-template-columns: 1fr 1fr; }
+.work-photo { margin: 0; }
+.work-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.work-photos.two .work-photo img {
+  aspect-ratio: var(--ar, 4 / 3);
+  object-fit: cover;
+}
+.work-photos.portrait { max-width: 480px; margin-left: auto; margin-right: auto; }
+.work-photo figcaption,
+.gallery-grid figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--neutral-500);
+}
+.about-img-accent img { object-position: 24% 35%; }
+
+.gallery { padding: 64px 0; }
+.gallery-grid {
+  columns: 3 280px;
+  column-gap: 20px;
+}
+.gallery-grid figure {
+  break-inside: avoid;
+  margin: 0 0 20px;
+}
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 600px) {
+  .work-photos.two { grid-template-columns: 1fr; }
+  .gallery { padding: 40px 0; }
+}
