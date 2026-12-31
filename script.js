@@ -117,6 +117,10 @@ if (contactForm) contactForm.addEventListener('submit', (e) => {
   btn.disabled = true;
 
   const data = new FormData(form);
+  // Send all chosen services as one line, e.g. "Mowing, Fertilization"
+  const services = data.getAll('services');
+  data.delete('services');
+  data.set('services', services.join(', '));
   fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -127,6 +131,7 @@ if (contactForm) contactForm.addEventListener('submit', (e) => {
       btn.textContent = 'Request Sent!';
       btn.style.background = '#16a34a';
       form.reset();
+      updateServicesSummary();
       // Track conversion in GA + Meta Pixel
       if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', { event_category: 'Contact', event_label: 'Homepage Form' });
@@ -151,3 +156,25 @@ if (contactForm) contactForm.addEventListener('submit', (e) => {
       }, 4000);
     });
 });
+
+// ===== Services multi-select dropdown =====
+const servicesSelect = document.getElementById('servicesSelect');
+const servicesSummary = document.getElementById('servicesSummary');
+function updateServicesSummary() {
+  if (!servicesSelect || !servicesSummary) return;
+  const chosen = [...servicesSelect.querySelectorAll('input[type="checkbox"]:checked')].map((c) => c.value);
+  servicesSummary.textContent = chosen.length ? chosen.join(', ') : 'Select services...';
+  servicesSummary.classList.toggle('has-value', chosen.length > 0);
+}
+if (servicesSelect) {
+  servicesSelect.addEventListener('change', updateServicesSummary);
+  document.addEventListener('click', (e) => {
+    if (servicesSelect.open && !servicesSelect.contains(e.target)) servicesSelect.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && servicesSelect.open) {
+      servicesSelect.open = false;
+      servicesSelect.querySelector('summary').focus();
+    }
+  });
+}

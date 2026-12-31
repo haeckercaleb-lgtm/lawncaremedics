@@ -685,19 +685,25 @@
             </div>
             <div class="form-group">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="john@example.com">
+              <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email" required>
             </div>
             <div class="form-group">
-              <label for="service">Service Interested In</label>
-              <select id="service" name="service">
-                <option value="">Select a service...</option>
-                <option value="mowing">Mowing</option>
-                <option value="fertilization">Fertilization</option>
-                <option value="aeration">Aeration & Over-Seeding</option>
-                <option value="mulch">Mulch & Rock</option>
-                <option value="cleanup">Lawn Cleanup</option>
-                <option value="other">Other</option>
-              </select>
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" placeholder="123 Main St, Gretna, NE 68028" autocomplete="street-address" required>
+            </div>
+            <div class="form-group">
+              <span class="form-label" id="servicesLabel">Services Interested In</span>
+              <details class="multi-select" id="servicesSelect">
+                <summary aria-labelledby="servicesLabel servicesSummary"><span id="servicesSummary" class="multi-select-summary">Select services...</span></summary>
+                <fieldset class="multi-select-options" aria-labelledby="servicesLabel">
+                  <label><input type="checkbox" name="services" value="Fertilization"> Fertilization</label>
+                  <label><input type="checkbox" name="services" value="Aeration &amp; Over-Seeding"> Aeration &amp; Over-Seeding</label>
+                  <label><input type="checkbox" name="services" value="Mowing"> Mowing</label>
+                  <label><input type="checkbox" name="services" value="Mulch &amp; Rock"> Mulch &amp; Rock</label>
+                  <label><input type="checkbox" name="services" value="Lawn Cleanup"> Lawn Cleanup</label>
+                  <label><input type="checkbox" name="services" value="Other"> Other</label>
+                </fieldset>
+              </details>
             </div>
             <div class="form-group">
               <label for="message">Message</label>
