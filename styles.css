@@ -1796,3 +1796,63 @@ html { scroll-behavior: smooth; }
 
 /* Form controls inherit fonts (no UA Arial/Times fallback) */
 button, input, select, textarea, optgroup { font: inherit; color: inherit; }
+
+/* ===== About page: Meet the Owner ===== */
+.owner {
+  padding: 80px 0;
+  background: var(--neutral-50);
+}
+
+.owner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: 56px;
+  align-items: center;
+  max-width: 1000px;
+}
+
+.owner-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  display: block;
+}
+
+.owner-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: var(--fs-2xl);
+  color: var(--neutral-900);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.owner-title {
+  font-weight: 600;
+  color: var(--green-700);
+  margin-bottom: 20px;
+}
+
+.owner-content p {
+  color: var(--neutral-600);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.owner-content .btn {
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .owner {
+    padding: 56px 0;
+  }
+  .owner-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .owner-photo {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
