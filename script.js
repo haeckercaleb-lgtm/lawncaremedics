@@ -213,3 +213,6 @@ if (servicesSelect) {
   setTimeout(() => obs.disconnect(), 15000);
   [500, 1500, 3000].forEach((t) => setTimeout(adjust, t));
 })();
+
+// ===== Footer year =====
+document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
