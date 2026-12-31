@@ -178,3 +178,38 @@ if (servicesSelect) {
     }
   });
 }
+
+// ===== Keep the sticky quote bar clear of host-added badges =====
+// The free Netlify plan adds a fixed "Powered by Netlify" badge at the bottom
+// right. It must stay visible, so instead of hiding it we add room under the
+// Call / Get a Free Quote buttons so the badge never covers them.
+(function () {
+  const bar = document.querySelector('.mobile-cta-bar');
+  if (!bar) return;
+  const basePad = 10;
+  function adjust() {
+    bar.style.paddingBottom = '';
+    document.body.style.paddingBottom = '';
+    if (getComputedStyle(bar).display === 'none') return;
+    const vh = window.innerHeight;
+    let lift = 0;
+    document.querySelectorAll('body > *').forEach((el) => {
+      if (el === bar || el.contains(bar) || el.tagName === 'SCRIPT') return;
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') return;
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.height > 160 || r.top < vh / 2 || r.bottom < vh - 140) return;
+      lift = Math.max(lift, vh - r.top + 6);
+    });
+    if (lift) {
+      bar.style.paddingBottom = `calc(${basePad + lift}px + env(safe-area-inset-bottom))`;
+      document.body.style.paddingBottom = `${78 + lift}px`;
+    }
+  }
+  window.addEventListener('load', adjust);
+  window.addEventListener('resize', adjust);
+  const obs = new MutationObserver(adjust);
+  obs.observe(document.body, { childList: true });
+  setTimeout(() => obs.disconnect(), 15000);
+  [500, 1500, 3000].forEach((t) => setTimeout(adjust, t));
+})();

@@ -1479,7 +1479,18 @@ a.contact-item:hover {
   }
 
   .nav-dropdown.open .nav-dropdown-menu {
-    max-height: 200px;
+    max-height: 320px;
+  }
+
+  /* Keep the expanded menu in place: the desktop rules center it with a
+     transform, which pushed the links off the left edge on phones */
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown.open .nav-dropdown-menu {
+    transform: none;
+  }
+
+  .nav-links.open > li {
+    width: 100%;
   }
 
   .nav-dropdown-menu a {
