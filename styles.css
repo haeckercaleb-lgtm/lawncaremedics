@@ -1479,7 +1479,18 @@ a.contact-item:hover {
   }
 
   .nav-dropdown.open .nav-dropdown-menu {
-    max-height: 200px;
+    max-height: 320px;
+  }
+
+  /* Keep the expanded menu in place: the desktop rules center it with a
+     transform, which pushed the links off the left edge on phones */
+  .nav-dropdown:hover .nav-dropdown-menu,
+  .nav-dropdown.open .nav-dropdown-menu {
+    transform: none;
+  }
+
+  .nav-links.open > li {
+    width: 100%;
   }
 
   .nav-dropdown-menu a {
@@ -2003,4 +2014,61 @@ button, input, select, textarea, optgroup { font: inherit; color: inherit; }
 @media (max-width: 768px) {
   .promise, .about-services { padding: 60px 0; }
   .about-cta-wrap { padding-bottom: 60px; }
+}
+
+/* ===== Job photos ===== */
+.work-photos {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 40px;
+}
+.work-photos.two { grid-template-columns: 1fr 1fr; }
+.work-photo { margin: 0; }
+.work-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.work-photos.two .work-photo img {
+  aspect-ratio: var(--ar, 4 / 3);
+  object-fit: cover;
+}
+.work-photos.portrait { max-width: 480px; margin-left: auto; margin-right: auto; }
+.work-photo figcaption,
+.gallery-grid figcaption {
+  margin-top: 8px;
+  font-size: var(--fs-sm);
+  color: var(--neutral-500);
+}
+/* Story photo: keep the whole ambulance clear of the overlays */
+.about-img-main img { height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.about-images { margin-bottom: 90px; }
+.about-img-accent { bottom: -100px; }
+@media (max-width: 768px) {
+  .about-images { margin-top: 52px; margin-bottom: 70px; }
+  .about-img-accent { bottom: -80px; }
+  .about-stat { top: -58px; right: -8px; padding: 12px 16px; }
+}
+
+.gallery { padding: 64px 0; }
+.gallery-grid {
+  columns: 3 280px;
+  column-gap: 20px;
+}
+.gallery-grid figure {
+  break-inside: avoid;
+  margin: 0 0 20px;
+}
+.gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 600px) {
+  .work-photos.two { grid-template-columns: 1fr; }
+  .gallery { padding: 40px 0; }
 }
