@@ -216,3 +216,11 @@ if (servicesSelect) {
 
 // ===== Footer year =====
 document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+// ===== Years serving Gretna =====
+// Founded June 2020, so the count goes up by one every June 1.
+document.querySelectorAll('.js-years-serving').forEach((el) => {
+  const now = new Date();
+  const years = now.getFullYear() - 2020 - (now.getMonth() < 5 ? 1 : 0);
+  el.textContent = `${years}+`;
+});
