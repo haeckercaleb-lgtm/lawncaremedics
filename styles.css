@@ -858,7 +858,7 @@ a.service-card:hover .service-card-link {
 .work-preview-grid .work-preview-main {
   grid-column: span 2;
   grid-row: span 2;
-  object-position: 65% center;
+  object-position: center 45%;
 }
 
 .work-preview-action {
