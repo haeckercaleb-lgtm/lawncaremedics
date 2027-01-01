@@ -106,6 +106,24 @@ function initScrollAnimations() {
 
 initScrollAnimations();
 
+// ===== Promo banner tag =====
+// Remembers a banner click for this visit, so the quote request can say so
+// even if the visitor looks around the site before filling out the form.
+const promoBar = document.querySelector('.promo-bar');
+if (promoBar) promoBar.addEventListener('click', () => {
+  try {
+    sessionStorage.setItem('special', '7% off prepaid 6-step fertilizer plan (from website banner)');
+  } catch (err) { /* storage blocked: the quote still sends, just untagged */ }
+});
+
+function getPromoTag() {
+  try {
+    return sessionStorage.getItem('special') || '';
+  } catch (err) {
+    return '';
+  }
+}
+
 // ===== Contact Form (Netlify Forms via AJAX) =====
 const contactForm = document.getElementById('contactForm');
 if (contactForm) contactForm.addEventListener('submit', (e) => {
@@ -121,6 +139,7 @@ if (contactForm) contactForm.addEventListener('submit', (e) => {
   const services = data.getAll('services');
   data.delete('services');
   data.set('services', services.join(', '));
+  data.set('special', getPromoTag());
   fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
