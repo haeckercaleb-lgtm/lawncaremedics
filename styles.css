@@ -384,6 +384,120 @@ ul {
   transition: var(--transition);
 }
 
+/* ===== Promo Banner ===== */
+/* Sits above the menu in the fixed header. Only shows while <html> has
+   .promo-on, which a date check in each page's <head> adds. */
+.promo-bar {
+  display: none;
+}
+
+.promo-on {
+  --promo-h: 44px;
+  scroll-padding-top: calc(80px + var(--promo-h));
+}
+
+.promo-on body {
+  padding-top: var(--promo-h);
+}
+
+.promo-on .promo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: var(--promo-h);
+  padding: 0 24px;
+  overflow: hidden;
+  background: var(--red-600);
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.promo-bar strong {
+  font-weight: 800;
+}
+
+.promo-bar-cta {
+  flex: none;
+  padding: 5px 16px;
+  border-radius: 100px;
+  background: var(--white);
+  color: var(--red-600);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.promo-bar-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) {
+  .promo-bar:hover .promo-bar-cta {
+    background: var(--neutral-900);
+    color: var(--white);
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+
+  .promo-bar:hover .promo-bar-arrow {
+    transform: translateX(4px);
+  }
+}
+
+.promo-bar:active .promo-bar-cta {
+  background: var(--neutral-900);
+  color: var(--white);
+  transform: scale(0.95);
+}
+
+.promo-bar:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -4px;
+}
+
+/* Where the banner button lands: the quote form, clear of the header */
+#contactForm {
+  scroll-margin-top: 48px;
+}
+
+.promo-on .hero {
+  min-height: calc(100vh - var(--promo-h));
+}
+
+@media (max-width: 768px) {
+  .promo-on {
+    --promo-h: 60px;
+    scroll-padding-top: 80px;
+  }
+
+  .promo-on .promo-bar {
+    gap: 12px;
+    padding: 0 16px;
+    text-align: left;
+    transition: height 0.25s ease;
+  }
+
+  .promo-bar-cta {
+    padding: 7px 14px;
+  }
+
+  /* Shorter wording on phones so the text and button fit side by side */
+  .promo-bar-wide {
+    display: none;
+  }
+
+  /* Tuck away while scrolling so it doesn't eat into a small screen */
+  .promo-on .navbar.scrolled .promo-bar {
+    height: 0;
+    visibility: hidden;
+  }
+}
+
 /* ===== Hero ===== */
 @keyframes heroContentSlide {
   from { opacity: 0; transform: translateY(30px); }
@@ -1438,7 +1552,7 @@ a.contact-item:hover {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 72px;
+    top: 100%;
     left: 0;
     right: 0;
     background: var(--white);

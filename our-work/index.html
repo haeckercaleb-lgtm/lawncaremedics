@@ -31,6 +31,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"></noscript>
+  <!-- Fertilizer prepay banner: shows through Feb 15, 2027 (Central time), then hides itself -->
+  <script>if (Date.now() < Date.parse('2027-02-16T00:00:00-06:00')) document.documentElement.classList.add('promo-on');</script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../blog/blog.css">
 
@@ -69,6 +71,10 @@
 </head>
 <body>
   <nav class="navbar" id="navbar">
+    <a href="../#contactForm" class="promo-bar">
+      <span><strong><span class="promo-bar-wide">Get </span>7% off</strong> the 6-step fertilizer plan when you prepay by Feb<span class="promo-bar-wide">ruary</span> 15th</span>
+      <span class="promo-bar-cta">Get <span class="promo-bar-wide">a Free </span>Quote <span class="promo-bar-arrow" aria-hidden="true">&rarr;</span></span>
+    </a>
     <div class="container nav-container">
       <a href="../" class="logo">
         <span class="logo-icon">+</span>
